@@ -7,6 +7,7 @@ networks:
 services:
   app:
     image: nocobase/nocobase:latest-full
+    restart: always
     networks:
       - nocobase
     depends_on:
@@ -28,7 +29,8 @@ services:
       - '13000:80'
 
   postgres:
-    image: registry.cn-shanghai.aliyuncs.com/nocobase/postgres:16
+    image: postgres:16
+    restart: always
     command: postgres -c wal_level=logical
     environment:
       POSTGRES_USER: nocobase
