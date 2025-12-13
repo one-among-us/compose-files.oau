@@ -7,13 +7,14 @@ networks:
 services:
   app:
     image: nocobase/nocobase:latest-full
-    restart: always
+    restart: unless-stopped
     networks:
       - nocobase
     depends_on:
       - postgres
     environment:
-      - APP_KEY=your-secret-key
+      - APP_ENV=development
+      - APP_KEY=YTdJg2zMmeMN5AR3
       - DB_DIALECT=postgres
       - DB_HOST=postgres
       - DB_PORT=5432
@@ -26,10 +27,9 @@ services:
       - ./storage:/app/nocobase/storage
     ports:
       - '13000:80'
-    # init: true
 
   postgres:
-    image: nocobase/postgres:16
+    image: registry.cn-shanghai.aliyuncs.com/nocobase/postgres:16
     restart: always
     command: postgres -c wal_level=logical
     environment:
