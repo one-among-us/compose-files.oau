@@ -2,7 +2,7 @@ version: '3'
 
 networks:
   nocobase:
-    driver: bridge
+    driver: overlay
 
 services:
   app:
