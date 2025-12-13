@@ -13,7 +13,7 @@ services:
     depends_on:
       - postgres
     environment:
-      - APP_ENV=development
+      - APP_ENV=production
       - APP_KEY=YTdJg2zMmeMN5AR3
       - DB_DIALECT=postgres
       - DB_HOST=postgres
